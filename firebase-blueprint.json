@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "user_profiles": {
+      "title": "User Profile",
+      "description": "Stores extended user information and roles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "email": { "type": "string", "description": "User email address." },
+        "full_name": { "type": "string", "description": "User's full name." },
+        "role": { "type": "string", "enum": ["tenant", "landlord"], "description": "The user's role in the platform." },
+        "avatar_url": { "type": "string", "description": "Optional profile picture URL." },
+        "created_at": { "type": "string", "format": "date-time", "description": "Timestamp when the profile was created." }
+      },
+      "required": ["id", "email", "full_name", "role", "created_at"]
+    },
+    "properties": {
+      "title": "Property Listing",
+      "description": "Details of real estate properties for rent or sale.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID for the property." },
+        "title": { "type": "string", "description": "Heading for the listing." },
+        "description": { "type": "string", "description": "Detailed description of the property." },
+        "price": { "type": "number", "description": "Price in Naira." },
+        "location": { "type": "string", "description": "Geographical location in Akwa Ibom." },
+        "category": { "type": "string", "enum": ["rent", "shortlet", "sale", "serviced"], "description": "Type of real estate category." },
+        "bedrooms": { "type": "number", "description": "Number of bedrooms." },
+        "bathrooms": { "type": "number", "description": "Number of bathrooms." },
+        "images": { "type": "array", "description": "List of image URLs." },
+        "landlord_id": { "type": "string", "description": "Reference to the landlord user profile ID." },
+        "is_available": { "type": "boolean", "description": "Whether the property is currently listed as available." },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the listing was posted." }
+      },
+      "required": ["id", "title", "price", "location", "category", "landlord_id", "is_available", "created_at"]
+    }
+  },
+  "firestore": {
+    "user_profiles/{userId}": {
+      "schema": "user_profiles",
+      "description": "User profiles indexed by their Auth UID."
+    },
+    "properties/{propertyId}": {
+      "schema": "properties",
+      "description": "Top-level collection of property listings."
+    }
+  }
+}
